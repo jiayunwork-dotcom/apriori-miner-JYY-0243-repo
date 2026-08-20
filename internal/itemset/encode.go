@@ -69,7 +69,7 @@ func Encode(s Set) []byte {
 
 // Decode reconstructs a Set from the binary format produced by Encode.
 func Decode(data []byte) (Set, error) {
-	var chunks [][]byte
+	var items []Item
 	i := 0
 	for i < len(data) {
 		if i >= len(data) {
@@ -80,8 +80,8 @@ func Decode(data []byte) (Set, error) {
 		if i+length > len(data) {
 			return nil, fmt.Errorf("item at offset %d extends past end", i)
 		}
-		chunks = append(chunks, itemBytes(data[i:i+length]))
+		items = append(items, string(data[i:i+length]))
 		i += length
 	}
-	return decodeChunks(chunks), nil
+	return items, nil
 }
